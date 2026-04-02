@@ -1,0 +1,37 @@
+# Telangana Map Coloring (Sample districts)
+
+districts = ['Adilabad', 'Nizamabad', 'Karimnagar', 'Warangal', 'Khammam']
+
+neighbors = {
+    'Adilabad': ['Nizamabad'],
+    'Nizamabad': ['Adilabad', 'Karimnagar'],
+    'Karimnagar': ['Nizamabad', 'Warangal'],
+    'Warangal': ['Karimnagar', 'Khammam'],
+    'Khammam': ['Warangal']
+}
+
+colors = ['Red', 'Green', 'Blue', 'Yellow']
+
+def is_valid(district, color, assignment):
+    for neighbor in neighbors[district]:
+        if neighbor in assignment and assignment[neighbor] == color:
+            return False
+    return True
+
+def backtrack(assignment):
+    if len(assignment) == len(districts):
+        return assignment
+
+    for district in districts:
+        if district not in assignment:
+            for color in colors:
+                if is_valid(district, color, assignment):
+                    assignment[district] = color
+                    result = backtrack(assignment)
+                    if result:
+                        return result
+                    del assignment[district]
+            return None
+
+solution = backtrack({})
+print("Telangana Coloring:", solution)

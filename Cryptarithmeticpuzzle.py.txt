@@ -1,0 +1,23 @@
+# Crypt Arithmetic: SEND + MORE = MONEY
+
+from itertools import permutations
+
+letters = 'SENDMORY'
+digits = '0123456789'
+
+for perm in permutations(digits, len(letters)):
+    mapping = dict(zip(letters, perm))
+
+    # Leading digit cannot be zero
+    if mapping['S'] == '0' or mapping['M'] == '0':
+        continue
+
+    send = int(mapping['S'] + mapping['E'] + mapping['N'] + mapping['D'])
+    more = int(mapping['M'] + mapping['O'] + mapping['R'] + mapping['E'])
+    money = int(mapping['M'] + mapping['O'] + mapping['N'] + mapping['E'] + mapping['Y'])
+
+    if send + more == money:
+        print("Solution Found:")
+        print(mapping)
+        print(f"{send} + {more} = {money}")
+        break
